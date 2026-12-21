@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="favicon.ico">
+  <title>Panel | Compass Bank &amp; Trust</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <aside class="side" id="side">
+    <img src="compass-logo.webp" alt="Compass Bank &amp; Trust" width="150">
+    <span class="eb">IT SERVICE DESK</span>
+    <nav>
+      <a data-v="principal" data-i="home">Principal</a>
+      <a data-v="usuarios" data-i="users">Usuarios</a>
+      <a data-v="roles" data-i="shield">Roles</a>
+      <a data-v="solicitudes" data-i="ticket">Solicitudes</a>
+      <a data-v="config" data-i="gear">Configuraciones</a>
+    </nav>
+    <div class="me">
+      <span class="av" id="av"></span>
+      <div><b id="un"></b><small>Administrador</small></div>
+      <button class="ib" data-act="out" data-i="out" title="Cerrar sesión" aria-label="Cerrar sesión"></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <button class="ib" id="mn" data-act="mn" data-i="menu" aria-label="Menú"></button>
+      <h2 id="ttl">Panel principal</h2>
+      <div class="fl srch"><input id="q" placeholder="Buscar ticket…" aria-label="Buscar ticket"></div>
+      <div class="bw">
+        <button class="ib" data-act="bell" data-i="bell" aria-label="Alertas"><em id="bd"></em></button>
+        <div class="dd" id="dd" hidden></div>
+      </div>
+      <button class="btn" data-act="newT" data-i="plus">Nueva solicitud</button>
+    </header>
+    <section id="view" class="view"></section>
+  </main>
+
+  <div id="ts" aria-live="polite"></div>
+  <script src="dashboard.js"></script>
+</body>
+</html>
