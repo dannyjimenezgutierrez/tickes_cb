@@ -23,19 +23,43 @@ const me = sessionStorage.getItem('cb_user') || 'Danny Jiménez';
 ========================================================== */
 
 const I = {
-  key: '<circle cx="8" cy="15" r="4"/><path d="m10.85 12.15 7.65-7.65a2.12 2.12 0 0 1 3 3l-1.5 1.5-2-2-2 2 2 2-2.5 2.5"/>',
-
-check: '<path d="m5 12 4 4L19 6"/>',
-
-shield: '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/>',
-
     home: '<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',
 
-    users: '<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M17 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.6"/>',
+    users: '<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1M17 11a4 4 0 1 0 0-8M22 21v-1a6 6 0 0 0-4-5.6"/>',
 
-    shield: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/>',
 
-    ticket: '<path d="M3 8a2 2 0 0 0 0 8v3h18v-3a2 2 0 0 1 0-8V5H3z"/><path d="M9 5v14" stroke-dasharray="2 3"/>',
+    userCheck: '<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1M16 11l2 2 4-4"/>',
+
+    userX: '<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1M17 9l5 5m0-5-5 5"/>',
+
+    shield: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>',
+
+    shieldCheck: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/>',
+
+    lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+
+    key: '<circle cx="8" cy="15" r="4"/><path d="m10.85 12.15 7.65-7.65a2.12 2.12 0 0 1 3 3l-1.5 1.5-2-2-2 2 2 2-2.5 2.5"/>',
+
+    check: '<path d="m5 12 4 4L19 6"/>',
+
+    checkCircle: '<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>',
+
+    xCircle: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/>',
+
+    ticket: '<path d="M3 8a2 2 0 0 0 0 8v3h18v-3a2 2 0 0 1 0-8V5H3z"/><path d="M9 5v14"/>',
+
+    building: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 21V9h6v12M7 7h.01M17 7h.01M7 11h.01M17 11h.01"/>',
+
+    briefcase: '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>',
+
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+
+    alert: '<path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+
+    flag: '<path d="M4 22V4m0 0c6-4 10 4 16 0v12c-6 4-10-4-16 0"/>',
+
+    sliders: '<path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6"/>',
 
     gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>',
 
@@ -49,12 +73,12 @@ shield: '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2
 
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
 
-    users: '<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1M17 11a4 4 0 1 0 0-8M22 21v-1a6 6 0 0 0-4-5.6"/>',
-
-shield: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/>',
-
-lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/>'
+    chart: '<path d="M3 3v18h18M8 15l4-4 4 3 5-7"/>'
 };
+
+/* ==========================================================
+   ICONOS
+========================================================== */
 
 const ic = n => `
     <svg class="ic"
@@ -67,6 +91,84 @@ const ic = n => `
         ${I[n] || ''}
     </svg>
 `;
+
+
+function aplicarIconosKPI(contenedor) {
+
+    const iconos = [
+        [/usuarios registrados/i, 'users'],
+        [/administradores/i, 'shieldCheck'],
+        [/usuarios bloqueados/i, 'lock'],
+        [/usuarios activos/i, 'userCheck'],
+
+        [/roles registrados/i, 'shield'],
+        [/permisos configurados/i, 'key'],
+        [/asignaciones de permisos/i, 'checkCircle'],
+
+        [/departamentos registrados/i, 'building'],
+        [/empleados asignados/i, 'users'],
+        [/cargos registrados/i, 'briefcase'],
+        [/departamentos activos/i, 'building'],
+
+        [/cargos activos/i, 'checkCircle'],
+        [/cargos inactivos/i, 'xCircle'],
+        [/departamentos con cargos/i, 'building'],
+
+        [/solicitudes registradas/i, 'ticket'],
+        [/solicitudes pendientes/i, 'clock'],
+        [/solicitudes en proceso/i, 'alert'],
+        [/solicitudes resueltas/i, 'checkCircle'],
+
+        [/estados registrados/i, 'list'],
+        [/estados activos/i, 'checkCircle'],
+        [/estados inactivos/i, 'xCircle'],
+
+        [/prioridades registradas/i, 'flag'],
+        [/prioridades activas/i, 'checkCircle'],
+        [/tiempo máximo de atención/i, 'clock'],
+
+        [/parámetros de organización/i, 'sliders'],
+        [/notificaciones configuradas/i, 'bell'],
+        [/tipos de alertas/i, 'alert']
+    ];
+
+    contenedor.querySelectorAll('.c.kpi').forEach(card => {
+
+        let head = card.querySelector('.kpi-head');
+
+        if (!head) {
+            const titulo = card.querySelector(':scope > span');
+
+            if (titulo) {
+                head = document.createElement('div');
+                head.className = 'kpi-head';
+                card.insertBefore(head, titulo);
+                head.appendChild(titulo);
+            }
+        }
+
+        if (!head) return;
+
+        const titulo = head.querySelector('span:not(.kpi-icon)');
+        if (!titulo) return;
+
+        const texto = titulo.textContent.trim();
+
+        const encontrado = iconos.find(([patron]) => patron.test(texto));
+        const nombreIcono = encontrado ? encontrado[1] : 'chart';
+
+        let espacio = head.querySelector('.kpi-icon');
+
+        if (!espacio) {
+            espacio = document.createElement('span');
+            espacio.className = 'kpi-icon';
+            head.appendChild(espacio);
+        }
+
+        espacio.innerHTML = ic(nombreIcono);
+        espacio.setAttribute('aria-hidden', 'true');
+    });
+}
 
 /* ==========================================================
    DATOS GENERALES

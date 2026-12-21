@@ -302,3 +302,50 @@ body {
     fill: none;
     stroke-width: 1.9;
 }
+
+/* =========================================
+   ICONOS UNIFICADOS EN TODAS LAS KPI CARDS
+========================================= */
+
+.kpi-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.kpi-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: var(--k);
+    background: color-mix(in srgb, var(--k) 14%, transparent);
+    flex-shrink: 0;
+}
+
+.kpi-icon svg,
+.kpi-icon .ic {
+    display: block;
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 1;
+}
+
+.c.kpi {
+    min-width: 0;
+}
+
+.c.kpi .kpi-head > span:first-child {
+    min-width: 0;
+}
