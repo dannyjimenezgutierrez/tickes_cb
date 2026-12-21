@@ -1,45 +1,194 @@
+
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="icon" href="favicon.ico">
-  <title>Panel | Compass Bank &amp; Trust</title>
-  <link rel="stylesheet" href="dashboard.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <link rel="icon" href="img/favicon.ico">
+
+    <title>Panel | Compass Bank &amp; Trust</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
 </head>
+
 <body>
-  <aside class="side" id="side">
-    <img src="compass-logo.webp" alt="Compass Bank &amp; Trust" width="150">
-    <span class="eb">IT SERVICE DESK</span>
-    <nav>
-      <a data-v="principal" data-i="home">Principal</a>
-      <a data-v="usuarios" data-i="users">Usuarios</a>
-      <a data-v="roles" data-i="shield">Roles</a>
-      <a data-v="solicitudes" data-i="ticket">Solicitudes</a>
-      <a data-v="config" data-i="gear">Configuraciones</a>
-    </nav>
-    <div class="me">
-      <span class="av" id="av"></span>
-      <div><b id="un"></b><small>Administrador</small></div>
-      <button class="ib" data-act="out" data-i="out" title="Cerrar sesión" aria-label="Cerrar sesión"></button>
-    </div>
-  </aside>
 
-  <main class="main">
-    <header class="top">
-      <button class="ib" id="mn" data-act="mn" data-i="menu" aria-label="Menú"></button>
-      <h2 id="ttl">Panel principal</h2>
-      <div class="fl srch"><input id="q" placeholder="Buscar ticket…" aria-label="Buscar ticket"></div>
-      <div class="bw">
-        <button class="ib" data-act="bell" data-i="bell" aria-label="Alertas"><em id="bd"></em></button>
-        <div class="dd" id="dd" hidden></div>
-      </div>
-      <button class="btn" data-act="newT" data-i="plus">Nueva solicitud</button>
-    </header>
-    <section id="view" class="view"></section>
-  </main>
+    <!-- MENÚ LATERAL -->
+    <aside class="side" id="side">
 
-  <div id="ts" aria-live="polite"></div>
-  <script src="dashboard.js"></script>
+        <!-- IDENTIDAD CORPORATIVA -->
+        <div class="side-brand">
+            <img
+                src="/tickes_cb/login/img/compass-logo.webp"
+                alt="Compass Bank &amp; Trust"
+                class="side-logo"
+            >
+            <span class="eb">IT SERVICE DESK</span>
+        </div>
+
+        <!-- NAVEGACIÓN PRINCIPAL -->
+        <nav>
+
+            <a data-v="principal" data-i="home" class="on">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>
+                </svg>
+                <span>Principal</span>
+            </a>
+
+            <a data-v="usuarios" data-i="users">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="8" r="4"/>
+                    <path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M17 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.6"/>
+                </svg>
+                <span>Usuarios</span>
+            </a>
+
+            <a data-v="roles" data-i="shield">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                </svg>
+                <span>Roles</span>
+            </a>
+
+            <a data-v="departamentos" data-i="building">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                    <path d="M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/>
+                </svg>
+                <span>Departamentos</span>
+            </a>
+
+            <a data-v="cargos" data-i="briefcase">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="7" width="18" height="14" rx="2"/>
+                    <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>
+                </svg>
+                <span>Cargos</span>
+            </a>
+
+            <a data-v="solicitudes" data-i="ticket">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 8a2 2 0 0 0 0 8v3h18v-3a2 2 0 0 1 0-8V5H3z"/>
+                    <path d="M9 5v14" stroke-dasharray="2 3"/>
+                </svg>
+                <span>Solicitudes</span>
+            </a>
+
+            <a data-v="estados" data-i="activity">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M8 12h2l2-4 2 8 2-4h2"/>
+                </svg>
+                <span>Estados</span>
+            </a>
+
+            <a data-v="prioridad" data-i="flag">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 21V4"/>
+                    <path d="M5 4c5-4 9 4 14 0v11c-5 4-9-4-14 0"/>
+                </svg>
+                <span>Prioridad</span>
+            </a>
+
+            <a data-v="config" data-i="gear">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>
+                </svg>
+                <span>Configuraciones</span>
+            </a>
+
+        </nav>
+
+        <!-- PERFIL DE USUARIO -->
+        <div class="me">
+
+            <span class="av" id="av">DJ</span>
+
+            <div>
+                <b id="un">Danny Jiménez</b>
+                <small>Administrador</small>
+            </div>
+
+            <button
+                class="ib"
+                data-act="out"
+                data-i="out"
+                title="Cerrar sesión"
+                aria-label="Cerrar sesión"
+                type="button"
+            >
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>
+                </svg>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main">
+
+        <header class="top">
+
+            <button
+                class="ib"
+                id="mn"
+                data-act="mn"
+                data-i="menu"
+                aria-label="Menú"
+                type="button"
+            ></button>
+
+            <h2 id="ttl">Panel principal</h2>
+
+            <div class="fl srch">
+                <input
+                    id="q"
+                    placeholder="Buscar ticket…"
+                    aria-label="Buscar ticket"
+                >
+            </div>
+
+            <div class="bw">
+                <button
+                    class="ib"
+                    data-act="bell"
+                    data-i="bell"
+                    aria-label="Alertas"
+                    type="button"
+                >
+                    <em id="bd"></em>
+                </button>
+
+                <div class="dd" id="dd" hidden></div>
+            </div>
+
+            <button
+                class="btn"
+                data-act="newT"
+                data-i="plus"
+                type="button"
+            >
+                Nueva solicitud
+            </button>
+
+        </header>
+
+        <!-- VISTAS DINÁMICAS -->
+        <section id="view" class="view"></section>
+
+    </main>
+
+    <!-- NOTIFICACIONES -->
+    <div id="ts" aria-live="polite"></div>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/dashboard.js"></script>
+
 </body>
 </html>
