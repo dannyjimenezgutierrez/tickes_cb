@@ -23,6 +23,12 @@ const me = sessionStorage.getItem('cb_user') || 'Danny Jiménez';
 ========================================================== */
 
 const I = {
+  key: '<circle cx="8" cy="15" r="4"/><path d="m10.85 12.15 7.65-7.65a2.12 2.12 0 0 1 3 3l-1.5 1.5-2-2-2 2 2 2-2.5 2.5"/>',
+
+check: '<path d="m5 12 4 4L19 6"/>',
+
+shield: '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/>',
+
     home: '<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',
 
     users: '<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M17 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.6"/>',
@@ -41,7 +47,13 @@ const I = {
 
     out: '<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',
 
-    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>'
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+
+    users: '<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1M17 11a4 4 0 1 0 0-8M22 21v-1a6 6 0 0 0-4-5.6"/>',
+
+shield: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/>',
+
+lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/>'
 };
 
 const ic = n => `
@@ -772,20 +784,51 @@ const V = {
             </button>
         </div>
 
-        <div class="kpis">
-            ${[
-                ['Solicitados', 1476, 'b', [40, 52, 48, 66, 60, 78, 74, 90]],
-                ['Resueltos', 1248, 'ok', [35, 46, 44, 58, 55, 70, 68, 82]],
-                ['En proceso', 142, 'wa', [20, 18, 25, 22, 30, 26, 28, 24]],
-                ['Pendientes', 86, 'er', [30, 26, 28, 22, 24, 18, 20, 14]]
-            ].map(([l, v, k, s]) => `
-                <div class="c kpi" style="--k:var(--${k})">
-                    <span>${l}</span>
-                    <b class="n" data-n="${v}">0</b>
-                    ${spark(s)}
-                </div>
-            `).join('')}
+       
+<div class="kpis">
+
+    <div class="c kpi" style="--k:var(--b)">
+        <div class="kpi-head">
+            <span>Usuarios registrados</span>
+            <span class="kpi-icon">${ic('users')}</span>
         </div>
+        <b class="n" data-n="5">0</b>
+        <small class="mu">Total de cuentas creadas</small>
+        ${spark([2,3,3,4,4,5,5,5])}
+    </div>
+
+    <div class="c kpi" style="--k:var(--ok)">
+        <div class="kpi-head">
+            <span>Administradores</span>
+            <span class="kpi-icon">${ic('shield')}</span>
+        </div>
+        <b class="n" data-n="1">0</b>
+        <small class="mu">Cuentas con rol administrador</small>
+        ${spark([0,0,1,1,1,1,1,1])}
+    </div>
+
+    <div class="c kpi" style="--k:var(--er)">
+        <div class="kpi-head">
+            <span>Usuarios bloqueados</span>
+            <span class="kpi-icon">${ic('lock')}</span>
+        </div>
+        <b class="n" data-n="0">0</b>
+        <small class="mu">Cuentas con acceso bloqueado</small>
+        ${spark([0,0,0,0,0,0,0,0])}
+    </div>
+
+    <div class="c kpi" style="--k:var(--wa)">
+        <div class="kpi-head">
+            <span>Usuarios activos</span>
+            <span class="kpi-icon">${ic('users')}</span>
+        </div>
+        <b class="n" data-n="4">0</b>
+        <small class="mu">Cuentas habilitadas</small>
+        ${spark([1,2,2,3,3,4,4,4])}
+    </div>
+
+</div>
+ 
 
         <div class="g2">
             <div class="c">
@@ -825,12 +868,25 @@ const V = {
         </div>
     `,
 
-    /* USUARIOS */
+    /////////////////////////* USUARIOS *//////////////////////////////////////////////////////////////////////
 
-    usuarios: () => `
+    
+usuarios: () => {
+    const total = U.length;
+    const administradores = U.filter(
+        u => u.r === 'Administrador'
+    ).length;
+    const bloqueados = U.filter(
+        u => u.bloqueado === true
+    ).length;
+    const activos = U.filter(
+        u => u.a === 1 && u.bloqueado !== true
+    ).length;
+
+    return `
         <div class="c">
             <div class="bar">
-                <h4>Equipo (${U.length})</h4>
+                <h4>Equipo (${total})</h4>
                 <button class="btn" data-act="newU">
                     ${ic('plus')} Nuevo usuario
                 </button>
@@ -846,7 +902,6 @@ const V = {
                             <th></th>
                         </tr>
                     </thead>
-
                     <tbody>
                         ${U.map((u, i) => `
                             <tr>
@@ -856,13 +911,13 @@ const V = {
                                         <div>
                                             <b>${esc(u.n)}</b>
                                             <br>
-                                            <small class="mu">${esc(u.m)}</small>
+                                            <small class="mu">
+                                                ${esc(u.m)}
+                                            </small>
                                         </div>
                                     </div>
                                 </td>
-
                                 <td>${bd(u.r, 'b')}</td>
-
                                 <td>
                                     <label class="sw">
                                         <input type="checkbox"
@@ -872,7 +927,6 @@ const V = {
                                         <i></i>
                                     </label>
                                 </td>
-
                                 <td>
                                     <button class="ib"
                                         data-act="delU"
@@ -887,295 +941,625 @@ const V = {
                 </table>
             </div>
         </div>
-    `,
+
+        <div class="kpis">
+            <div class="c kpi" style="--k:var(--b)">
+                <span>Usuarios registrados</span>
+                <b class="n" data-n="${total}">0</b>
+                ${spark([2,3,3,4,4,5,5, total])}
+            </div>
+
+            <div class="c kpi" style="--k:var(--ok)">
+                <span>Administradores</span>
+                <b class="n" data-n="${administradores}">0</b>
+                ${spark([0,0,1,1,1,1,1, administradores])}
+            </div>
+
+            <div class="c kpi" style="--k:var(--er)">
+                <span>Usuarios bloqueados</span>
+                <b class="n" data-n="${bloqueados}">0</b>
+                ${spark([0,0,0,0,0,0,0, bloqueados])}
+            </div>
+
+            <div class="c kpi" style="--k:var(--wa)">
+                <span>Usuarios activos</span>
+                <b class="n" data-n="${activos}">0</b>
+                ${spark([1,2,2,3,3,4,4, activos])}
+            </div>
+        </div>
+    `;
+},
+
+
+    /////////////////////////* USUARIOS *//////////////////////////////////////////////////////////////////////
+
+
+
+   ////////////////////////////// /* ROLES *///////////////////////////////////
 
     /* ROLES */
 
-    roles: () => `
-        <div class="g3">
-            ${R.map((r, i) => `
-                <div class="c">
-                    <h4>${ic('shield')}${esc(r.n)}</h4>
-                    <p class="mu">${esc(r.d)}</p>
-
-                    ${PL.map((p, j) => `
-                        <div class="pr">
-                            <span>${esc(p)}</span>
-
-                            <label class="sw">
-                                <input type="checkbox"
-                                    ${r.p[j] ? 'checked' : ''}
-                                    data-act="tgR"
-                                    data-i="${i}"
-                                    data-j="${j}">
-                                <i></i>
-                            </label>
-                        </div>
-                    `).join('')}
-
-                    <p class="mu" style="margin:12px 0 0">
-                        ${U.filter(u => u.r === r.n).length}
-                        usuarios con este rol
-                    </p>
-                </div>
-            `).join('')}
-        </div>
-    `,
-
-    /* DEPARTAMENTOS */
-
-    departamentos: () => `
-        <div class="c">
-            <div class="bar">
-                <h4>Departamentos (${D.length})</h4>
-
-                <button class="btn" data-act="newD">
-                    ${ic('plus')} Nuevo departamento
-                </button>
-            </div>
-
-            <div class="tw">
-                <table class="tb">
-                    <thead>
-                        <tr>
-                            <th>Departamento</th>
-                            <th>Descripción</th>
-                            <th>Estado</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        ${D.map(d => `
-                            <tr>
-                                <td><b>${esc(d.n)}</b></td>
-                                <td>${esc(d.d)}</td>
-                                <td>
-                                    ${bd(d.a ? 'Activo' : 'Inactivo', d.a ? 'ok' : 'er')}
-                                </td>
-                            </tr>
-                        `).join('')}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    `,
-
-    /* CARGOS */
-
-    cargos: () => `
-        <div class="c">
-            <div class="bar">
-                <h4>Cargos (${C.length})</h4>
-
-                <button class="btn" data-act="newC">
-                    ${ic('plus')} Nuevo cargo
-                </button>
-            </div>
-
-            <div class="tw">
-                <table class="tb">
-                    <thead>
-                        <tr>
-                            <th>Cargo</th>
-                            <th>Departamento</th>
-                            <th>Estado</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        ${C.map(c => `
-                            <tr>
-                                <td><b>${esc(c.n)}</b></td>
-                                <td>${esc(c.d)}</td>
-                                <td>
-                                    ${bd(c.a ? 'Activo' : 'Inactivo', c.a ? 'ok' : 'er')}
-                                </td>
-                            </tr>
-                        `).join('')}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    `,
-
-    /* SOLICITUDES */
-
-    solicitudes: () => {
-        const l = T.filter(t =>
-            (fl === 'Todos' || t.e === fl) &&
-            (t.t + t.u + t.id).toLowerCase().includes(q)
-        );
-
-        return `
+roles: () => `
+    <div class="g3">
+        ${R.map((r, i) => `
             <div class="c">
-                <div class="bar">
-                    <div class="bar" style="margin:0">
-                        ${['Todos', 'Pendiente', 'En proceso', 'Resuelto'].map(s => `
-                            <button class="chip ${s === fl ? 'on' : ''}"
-                                data-act="f"
-                                data-v="${s}">
-                                ${s}
-                                <em>
-                                    ${s === 'Todos'
-                                        ? T.length
-                                        : T.filter(t => t.e === s).length}
-                                </em>
-                            </button>
-                        `).join('')}
-                    </div>
-                </div>
+                <h4>${ic('shield')}${esc(r.n)}</h4>
+                <p class="mu">${esc(r.d)}</p>
 
-                ${tbl(l)}
-            </div>
-        `;
-    },
-
-    /* ESTADOS */
-
-    estados: () => `
-        <div class="c">
-            <div class="bar">
-                <h4>Estados (${E.length})</h4>
-
-                <button class="btn" data-act="newE">
-                    ${ic('plus')} Nuevo estado
-                </button>
-            </div>
-
-            <div class="tw">
-                <table class="tb">
-                    <thead>
-                        <tr>
-                            <th>Estado</th>
-                            <th>Descripción</th>
-                            <th>Estado del catálogo</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        ${E.map(e => `
-                            <tr>
-                                <td><b>${esc(e.n)}</b></td>
-                                <td>${esc(e.d)}</td>
-                                <td>
-                                    ${bd(e.a ? 'Activo' : 'Inactivo', e.a ? 'ok' : 'er')}
-                                </td>
-                            </tr>
-                        `).join('')}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    `,
-
-    /* PRIORIDADES */
-
-    prioridad: () => `
-        <div class="c">
-            <div class="bar">
-                <h4>Niveles de prioridad (${P.length})</h4>
-
-                <button class="btn" data-act="newP">
-                    ${ic('plus')} Nueva prioridad
-                </button>
-            </div>
-
-            <div class="tw">
-                <table class="tb">
-                    <thead>
-                        <tr>
-                            <th>Prioridad</th>
-                            <th>Tiempo máximo de atención</th>
-                            <th>Descripción</th>
-                            <th>Estado</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        ${P.map(p => `
-                            <tr>
-                                <td><b>${esc(p.n)}</b></td>
-                                <td>${p.h} horas</td>
-                                <td>${esc(p.d)}</td>
-                                <td>
-                                    ${bd(p.a ? 'Activo' : 'Inactivo', p.a ? 'ok' : 'er')}
-                                </td>
-                            </tr>
-                        `).join('')}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    `,
-
-    /* CONFIGURACIONES */
-
-    config: () => `
-        <div class="g2e">
-            <div class="c">
-                <h4>Organización</h4>
-
-                ${fld(
-                    'Nombre del departamento',
-                    '<input value="Departamento de Tecnología">'
-                )}
-
-                ${fld(
-                    'Tiempo máximo de atención (SLA, horas)',
-                    '<input type="number" value="8">'
-                )}
-
-                <label>Intensidad del fondo</label>
-
-                <input type="range"
-                    id="rg"
-                    min="40"
-                    max="95"
-                    value="${Math.round(ov * 100)}">
-
-                <button class="btn" data-act="save">
-                    Guardar cambios
-                </button>
-            </div>
-
-            <div class="c">
-                <h4>Notificaciones</h4>
-
-                ${[
-                    ['Alertas de SLA', 1],
-                    ['Nuevos tickets asignados', 1],
-                    ['Resumen diario por correo', 0]
-                ].map(([n, c]) => `
+                ${PL.map((p, j) => `
                     <div class="pr">
-                        <span>${n}</span>
+                        <span>${esc(p)}</span>
 
                         <label class="sw">
-                            <input type="checkbox" ${c ? 'checked' : ''}>
+                            <input type="checkbox"
+                                ${r.p[j] ? 'checked' : ''}
+                                data-act="tgR"
+                                data-i="${i}"
+                                data-j="${j}">
                             <i></i>
                         </label>
                     </div>
                 `).join('')}
 
-                <h4 style="margin-top:22px">Probar alertas</h4>
+                <p class="mu" style="margin:12px 0 0">
+                    ${U.filter(u => u.r === r.n).length}
+                    usuarios con este rol
+                </p>
+            </div>
+        `).join('')}
+    </div>
 
-                <div class="bar" style="justify-content:flex-start">
-                    ${[
-                        ['ok', 'Éxito'],
-                        ['b', 'Info'],
-                        ['wa', 'Aviso'],
-                        ['er', 'Error']
-                    ].map(([k, n]) => `
-                        <button class="btn gh"
-                            data-act="test"
-                            data-k="${k}">
-                            ${n}
+    <!-- TARJETAS DE INDICADORES DE ROLES -->
+
+    <div class="kpis">
+
+        <div class="c kpi" style="--k:var(--b)">
+            <div class="kpi-head">
+                <span>Roles registrados</span>
+                <span class="kpi-icon">${ic('shield')}</span>
+            </div>
+            <b class="n" data-n="${R.length}">0</b>
+            <small class="mu">Perfiles creados en el sistema</small>
+            ${spark([1,1,2,2,3,3,3,3])}
+        </div>
+
+        <div class="c kpi" style="--k:var(--ok)">
+            <div class="kpi-head">
+                <span>Permisos configurados</span>
+                <span class="kpi-icon">${ic('key')}</span>
+            </div>
+            <b class="n" data-n="${PL.length}">0</b>
+            <small class="mu">Permisos disponibles</small>
+            ${spark([1,2,2,3,4,4,5,PL.length])}
+        </div>
+
+        <div class="c kpi" style="--k:var(--wa)">
+            <div class="kpi-head">
+                <span>Asignaciones de permisos</span>
+                <span class="kpi-icon">${ic('check')}</span>
+            </div>
+            <b class="n" data-n="${R.reduce((total, rol) => total + rol.p.filter(Boolean).length, 0)}">0</b>
+            <small class="mu">Permisos distribuidos entre roles</small>
+            ${spark([2,3,4,5,6,6,7,R.reduce((total, rol) => total + rol.p.filter(Boolean).length, 0)])}
+        </div>
+
+    </div>
+`,
+
+
+
+
+
+   //////////////////////////////////////////// /* DEPARTAMENTOS */
+
+    /* DEPARTAMENTOS */
+
+departamentos: () => `
+    <div class="c">
+        <div class="bar">
+            <h4>Departamentos (${D.length})</h4>
+
+            <button class="btn" data-act="newD">
+                ${ic('plus')} Nuevo departamento
+            </button>
+        </div>
+
+        <div class="tw">
+            <table class="tb">
+                <thead>
+                    <tr>
+                        <th>Departamento</th>
+                        <th>Descripción</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${D.map(d => `
+                        <tr>
+                            <td><b>${esc(d.n)}</b></td>
+                            <td>${esc(d.d)}</td>
+                            <td>
+                                ${bd(d.a ? 'Activo' : 'Inactivo', d.a ? 'ok' : 'er')}
+                            </td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- INDICADORES DE DEPARTAMENTOS -->
+
+    <div class="kpis kpis-4">
+
+        <!-- Departamentos registrados -->
+        <div class="c kpi" style="--k:var(--b)">
+            <div class="kpi-head">
+                <span>Departamentos registrados</span>
+                <span class="kpi-icon">${ic('building')}</span>
+            </div>
+
+            <b class="n" data-n="${D.length}">0</b>
+
+            <small class="mu">Total de departamentos creados</small>
+
+            ${spark([1,1,2,2,3,3, D.length, D.length])}
+        </div>
+
+        <!-- Empleados asignados -->
+        <div class="c kpi" style="--k:var(--ok)">
+            <div class="kpi-head">
+                <span>Empleados asignados</span>
+                <span class="kpi-icon">${ic('users')}</span>
+            </div>
+
+            <b class="n" data-n="${typeof E !== 'undefined' ? E.length : 0}">0</b>
+
+            <small class="mu">Empleados registrados en el sistema</small>
+
+            ${spark([1,2,2,3,3,4,4, typeof E !== 'undefined' ? E.length : 0])}
+        </div>
+
+        <!-- Cargos registrados -->
+        <div class="c kpi" style="--k:var(--wa)">
+            <div class="kpi-head">
+                <span>Cargos registrados</span>
+                <span class="kpi-icon">${ic('briefcase')}</span>
+            </div>
+
+            <b class="n" data-n="${typeof C !== 'undefined' ? C.length : 0}">0</b>
+
+            <small class="mu">Total de cargos definidos</small>
+
+            ${spark([1,1,2,2,3,3, typeof C !== 'undefined' ? C.length : 0])}
+        </div>
+
+        <!-- Departamentos activos -->
+        <div class="c kpi" style="--k:var(--ok)">
+            <div class="kpi-head">
+                <span>Departamentos activos</span>
+                <span class="kpi-icon">${ic('check-circle')}</span>
+            </div>
+
+            <b class="n" data-n="${D.filter(d => d.a).length}">0</b>
+
+            <small class="mu">Departamentos habilitados</small>
+
+            ${spark([1,1,2,2, D.filter(d => d.a).length, D.filter(d => d.a).length])}
+        </div>
+
+    </div>
+`,
+
+    ////////////////////////////////* CARGOS *////////////////////////
+
+
+    /* CARGOS */
+
+cargos: () => `
+    <div class="c">
+        <div class="bar">
+            <h4>Cargos (${C.length})</h4>
+
+            <button class="btn" data-act="newC">
+                ${ic('plus')} Nuevo cargo
+            </button>
+        </div>
+
+        <div class="tw">
+            <table class="tb">
+                <thead>
+                    <tr>
+                        <th>Cargo</th>
+                        <th>Departamento</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${C.map(c => `
+                        <tr>
+                            <td><b>${esc(c.n)}</b></td>
+                            <td>${esc(c.d)}</td>
+                            <td>
+                                ${bd(c.a ? 'Activo' : 'Inactivo', c.a ? 'ok' : 'er')}
+                            </td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="kpis kpis-4">
+        <div class="c kpi" style="--k:var(--b)">
+            <div class="kpi-head">
+                <span>Cargos registrados</span>
+            </div>
+            <b class="n" data-n="${C.length}">0</b>
+            <small class="mu">Total de cargos creados</small>
+            ${spark([1,2,2,3,3,4,C.length,C.length])}
+        </div>
+
+        <div class="c kpi" style="--k:var(--ok)">
+            <div class="kpi-head">
+                <span>Cargos activos</span>
+            </div>
+            <b class="n" data-n="${C.filter(c => c.a).length}">0</b>
+            <small class="mu">Cargos habilitados</small>
+            ${spark([1,1,2,2,3,3,C.filter(c => c.a).length,C.filter(c => c.a).length])}
+        </div>
+
+        <div class="c kpi" style="--k:var(--er)">
+            <div class="kpi-head">
+                <span>Cargos inactivos</span>
+            </div>
+            <b class="n" data-n="${C.filter(c => !c.a).length}">0</b>
+            <small class="mu">Cargos deshabilitados</small>
+            ${spark([0,0,0,1,1,C.filter(c => !c.a).length,C.filter(c => !c.a).length])}
+        </div>
+
+        <div class="c kpi" style="--k:var(--wa)">
+            <div class="kpi-head">
+                <span>Departamentos con cargos</span>
+            </div>
+            <b class="n" data-n="${new Set(C.map(c => c.d)).size}">0</b>
+            <small class="mu">Departamentos representados</small>
+            ${spark([1,1,2,2,2,new Set(C.map(c => c.d)).size,new Set(C.map(c => c.d)).size])}
+        </div>
+    </div>
+`,
+
+    ////////////////////////////////* CARGOS *////////////////////////
+
+
+
+    ///////////////////////////////* SOLICITUDES */////////////////////////////
+
+    /* SOLICITUDES */
+
+solicitudes: () => {
+    const l = T.filter(t =>
+        (fl === 'Todos' || t.e === fl) &&
+        (t.t + t.u + t.id).toLowerCase().includes(q)
+    );
+
+    return `
+        <div class="c">
+            <div class="bar">
+                <div class="bar" style="margin:0">
+                    ${['Todos', 'Pendiente', 'En proceso', 'Resuelto'].map(s => `
+                        <button class="chip ${s === fl ? 'on' : ''}"
+                            data-act="f"
+                            data-v="${s}">
+                            ${s}
+                            <em>
+                                ${s === 'Todos'
+                                    ? T.length
+                                    : T.filter(t => t.e === s).length}
+                            </em>
                         </button>
                     `).join('')}
                 </div>
             </div>
+
+            ${tbl(l)}
         </div>
-    `
+
+        <div class="kpis kpis-4">
+            <div class="c kpi" style="--k:var(--b)">
+                <div class="kpi-head">
+                    <span>Solicitudes registradas</span>
+                </div>
+                <b class="n" data-n="${T.length}">0</b>
+                <small class="mu">Total de solicitudes creadas</small>
+                ${spark([2,3,3,4,5,6,T.length,T.length])}
+            </div>
+
+            <div class="c kpi" style="--k:var(--er)">
+                <div class="kpi-head">
+                    <span>Solicitudes pendientes</span>
+                </div>
+                <b class="n" data-n="${T.filter(t => t.e === 'Pendiente').length}">0</b>
+                <small class="mu">Esperando atención</small>
+                ${spark([1,2,2,3,2,3,3,T.filter(t => t.e === 'Pendiente').length])}
+            </div>
+
+            <div class="c kpi" style="--k:var(--wa)">
+                <div class="kpi-head">
+                    <span>Solicitudes en proceso</span>
+                </div>
+                <b class="n" data-n="${T.filter(t => t.e === 'En proceso').length}">0</b>
+                <small class="mu">Actualmente en atención</small>
+                ${spark([1,1,2,2,3,3,3,T.filter(t => t.e === 'En proceso').length])}
+            </div>
+
+            <div class="c kpi" style="--k:var(--ok)">
+                <div class="kpi-head">
+                    <span>Solicitudes resueltas</span>
+                </div>
+                <b class="n" data-n="${T.filter(t => t.e === 'Resuelto').length}">0</b>
+                <small class="mu">Solicitudes solucionadas</small>
+                ${spark([1,1,1,2,2,3,3,T.filter(t => t.e === 'Resuelto').length])}
+            </div>
+        </div>
+    `;
+},
+    ///////////////////////////////* SOLICITUDES */////////////////////////////
+
+
+
+   ////////////////////////////////// /* ESTADOS *///////////////////////////////
+
+   /* ESTADOS */
+
+estados: () => `
+    <div class="c">
+        <div class="bar">
+            <h4>Estados (${E.length})</h4>
+
+            <button class="btn" data-act="newE">
+                ${ic('plus')} Nuevo estado
+            </button>
+        </div>
+
+        <div class="tw">
+            <table class="tb">
+                <thead>
+                    <tr>
+                        <th>Estado</th>
+                        <th>Descripción</th>
+                        <th>Estado del catálogo</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${E.map(e => `
+                        <tr>
+                            <td><b>${esc(e.n)}</b></td>
+                            <td>${esc(e.d)}</td>
+                            <td>
+                                ${bd(e.a ? 'Activo' : 'Inactivo', e.a ? 'ok' : 'er')}
+                            </td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="kpis kpis-3">
+        <div class="c kpi" style="--k:var(--b)">
+            <div class="kpi-head">
+                <span>Estados registrados</span>
+            </div>
+            <b class="n" data-n="${E.length}">0</b>
+            <small class="mu">Total de estados configurados</small>
+            ${spark([1,2,2,3,3,E.length,E.length])}
+        </div>
+
+        <div class="c kpi" style="--k:var(--ok)">
+            <div class="kpi-head">
+                <span>Estados activos</span>
+            </div>
+            <b class="n" data-n="${E.filter(e => e.a).length}">0</b>
+            <small class="mu">Estados disponibles</small>
+            ${spark([1,1,2,2,3,E.filter(e => e.a).length])}
+        </div>
+
+        <div class="c kpi" style="--k:var(--er)">
+            <div class="kpi-head">
+                <span>Estados inactivos</span>
+            </div>
+            <b class="n" data-n="${E.filter(e => !e.a).length}">0</b>
+            <small class="mu">Estados deshabilitados</small>
+            ${spark([0,0,0,1,1,E.filter(e => !e.a).length])}
+        </div>
+    </div>
+`,
+
+   ////////////////////////////////// /* ESTADOS *///////////////////////////////
+
+
+    ///////////////////////////////* PRIORIDADES *///////////////////////////////////
+
+    /* PRIORIDADES */
+
+prioridad: () => `
+    <div class="c">
+        <div class="bar">
+            <h4>Niveles de prioridad (${P.length})</h4>
+
+            <button class="btn" data-act="newP">
+                ${ic('plus')} Nueva prioridad
+            </button>
+        </div>
+
+        <div class="tw">
+            <table class="tb">
+                <thead>
+                    <tr>
+                        <th>Prioridad</th>
+                        <th>Tiempo máximo de atención</th>
+                        <th>Descripción</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${P.map(p => `
+                        <tr>
+                            <td><b>${esc(p.n)}</b></td>
+                            <td>${p.h} horas</td>
+                            <td>${esc(p.d)}</td>
+                            <td>
+                                ${bd(p.a ? 'Activo' : 'Inactivo', p.a ? 'ok' : 'er')}
+                            </td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="kpis kpis-3">
+        <div class="c kpi" style="--k:var(--b)">
+            <div class="kpi-head">
+                <span>Prioridades registradas</span>
+            </div>
+            <b class="n" data-n="${P.length}">0</b>
+            <small class="mu">Niveles de prioridad definidos</small>
+            ${spark([1,1,2,2,3,P.length,P.length])}
+        </div>
+
+        <div class="c kpi" style="--k:var(--ok)">
+            <div class="kpi-head">
+                <span>Prioridades activas</span>
+            </div>
+            <b class="n" data-n="${P.filter(p => p.a).length}">0</b>
+            <small class="mu">Niveles disponibles</small>
+            ${spark([1,1,2,2,3,P.filter(p => p.a).length])}
+        </div>
+
+        <div class="c kpi" style="--k:var(--wa)">
+            <div class="kpi-head">
+                <span>Tiempo máximo de atención</span>
+            </div>
+            <b class="n" data-n="${P.reduce((max, p) => Math.max(max, Number(p.h) || 0), 0)}">0</b>
+            <small class="mu">Horas máximas configuradas</small>
+            ${spark([2,3,4,4,6,6,8])}
+        </div>
+    </div>
+`,
+  ///////////////////////////////* PRIORIDADES *///////////////////////////////////
+
+
+//////////////////////////* CONFIGURACIONES *////////////////////////////////////
+
+   /* CONFIGURACIONES */
+
+config: () => `
+    <div class="g2e">
+        <div class="c">
+            <h4>Organización</h4>
+
+            ${fld(
+                'Nombre del departamento',
+                '<input value="Departamento de Tecnología">'
+            )}
+
+            ${fld(
+                'Tiempo máximo de atención (SLA, horas)',
+                '<input type="number" value="8">'
+            )}
+
+            <label>Intensidad del fondo</label>
+
+            <input type="range"
+                id="rg"
+                min="40"
+                max="95"
+                value="${Math.round(ov * 100)}">
+
+            <button class="btn" data-act="save">
+                Guardar cambios
+            </button>
+        </div>
+
+        <div class="c">
+            <h4>Notificaciones</h4>
+
+            ${[
+                ['Alertas de SLA', 1],
+                ['Nuevos tickets asignados', 1],
+                ['Resumen diario por correo', 0]
+            ].map(([n, c]) => `
+                <div class="pr">
+                    <span>${n}</span>
+
+                    <label class="sw">
+                        <input type="checkbox" ${c ? 'checked' : ''}>
+                        <i></i>
+                    </label>
+                </div>
+            `).join('')}
+
+            <h4 style="margin-top:22px">Probar alertas</h4>
+
+            <div class="bar" style="justify-content:flex-start">
+                ${[
+                    ['ok', 'Éxito'],
+                    ['b', 'Info'],
+                    ['wa', 'Aviso'],
+                    ['er', 'Error']
+                ].map(([k, n]) => `
+                    <button class="btn gh"
+                        data-act="test"
+                        data-k="${k}">
+                        ${n}
+                    </button>
+                `).join('')}
+            </div>
+        </div>
+    </div>
+
+    <div class="kpis kpis-3">
+        <div class="c kpi" style="--k:var(--b)">
+            <div class="kpi-head">
+                <span>Parámetros de organización</span>
+            </div>
+            <b class="n" data-n="2">0</b>
+            <small class="mu">Opciones principales de organización</small>
+            ${spark([1,1,1,2,2,2,2])}
+        </div>
+
+        <div class="c kpi" style="--k:var(--ok)">
+            <div class="kpi-head">
+                <span>Notificaciones configuradas</span>
+            </div>
+            <b class="n" data-n="3">0</b>
+            <small class="mu">Opciones de notificación disponibles</small>
+            ${spark([1,1,2,2,3,3,3])}
+        </div>
+
+        <div class="c kpi" style="--k:var(--wa)">
+            <div class="kpi-head">
+                <span>Tipos de alertas</span>
+            </div>
+            <b class="n" data-n="4">0</b>
+            <small class="mu">Pruebas de notificación disponibles</small>
+            ${spark([1,2,2,3,3,4,4])}
+        </div>
+    </div>
+`
+
+       
 };
+//////////////////////////* CONFIGURACIONES *////////////////////////////////////
+
+
+
 
 /* ==========================================================
    TÍTULOS DE LAS VISTAS

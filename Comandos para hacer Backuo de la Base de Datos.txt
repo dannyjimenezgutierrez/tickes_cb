@@ -15,7 +15,7 @@ pg_dump -U postgres \
   -f base_de_datos/compass_bank_tickets.sql
 
 
-  o
+  Puede ser cualquiera de las dos opciones 
 
 
 cd /opt/homebrew/var/www/tickes_cb

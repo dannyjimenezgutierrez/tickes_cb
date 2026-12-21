@@ -202,3 +202,103 @@ body {
     background: rgba(5, 20, 46, 0.94) !important;
     backdrop-filter: blur(12px);
 }
+/* ICONOS DE TARJETAS DE USUARIOS */
+
+.kpi-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.kpi-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: var(--k);
+    background: color-mix(in srgb, var(--k) 12%, transparent);
+}
+
+.kpi-icon .ic {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.8;
+}
+
+.kpi-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.kpi-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    color: var(--k);
+    background: rgba(255,255,255,.06);
+}
+
+.kpi-icon svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    fill: none;
+    opacity: 1;
+}
+
+/* DISTRIBUCIÓN DE TARJETAS POR MÓDULO */
+
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.kpis .kpi {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Iconos */
+.kpi-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.kpi-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: rgba(255,255,255,.07);
+    color: var(--k);
+}
+
+.kpi-icon svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.9;
+}
