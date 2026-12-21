@@ -1,0 +1,345 @@
+* {
+  box-sizing: border-box;
+}
+
+/* ---------- Fondo ---------- */
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  background: #061a3b; /* color de respaldo */
+  color: #f5f8ff;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Imagen de fondo con zoom suave */
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("1.webp") center/cover no-repeat;
+  transform-origin: center;
+  animation:
+    aparecer 1.5s ease-out,
+    zoomSuave 30s ease-in-out infinite alternate;
+  will-change: transform;
+  pointer-events: none;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes zoomSuave {
+  from { transform: scale(1); }
+  to   { transform: scale(1.12); }
+}
+
+/* ---------- Layout principal ---------- */
+.layout {
+  position: relative;
+  width: min(1050px, 100%);
+  min-height: 590px;
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  gap: 40px;
+  align-items: center;
+  padding: 48px;
+  border: 1px solid #2b6590;
+  border-radius: 25px;
+  background: rgba(2, 14, 32, .38);
+  box-shadow: 0 30px 90px #0005;
+  backdrop-filter: blur(12px);
+}
+
+/* ---------- Sección izquierda ---------- */
+.intro {
+  padding: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 65px;
+}
+
+.mark {
+  font-size: 54px;
+  color: #53baff;
+  text-shadow: 0 0 22px #078ce5;
+}
+
+.compass-logo {
+  display: block;
+  width: 190px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.brandname {
+  font: 29px Georgia, serif;
+  line-height: 1.05;
+}
+
+.brandname span {
+  display: block;
+  font-size: 18px;
+}
+
+h1 {
+  font-size: 43px;
+  line-height: 1.1;
+  margin: 0 0 16px;
+  max-width: 470px;
+}
+
+.intro p {
+  color: #a9bfd7;
+  line-height: 1.7;
+  max-width: 440px;
+}
+
+.tag {
+  margin-top: 36px;
+  color: #a9bfd7;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+}
+
+/* ---------- Tarjeta de login ---------- */
+.card {
+  padding: 38px;
+  border: 1px solid #2b6590;
+  border-radius: 18px;
+  background: rgba(5, 23, 46, .88);
+  box-shadow: 0 22px 60px #0004;
+  backdrop-filter: blur(20px);
+}
+
+.card .brand {
+  margin: 0 0 25px;
+  justify-content: center;
+}
+
+.card .compass-logo { width: 165px; }
+.card .mark { font-size: 42px; }
+.card .brandname { font-size: 23px; }
+.card .brandname span { font-size: 15px; }
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #168fdc;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 28px;
+  margin: 10px 0 7px;
+}
+
+.sub {
+  color: #a9bfd7;
+  font-size: 13px;
+  margin: 0 0 24px;
+}
+
+/* ---------- Formulario ---------- */
+label {
+  display: block;
+  font-size: 12px;
+  margin: 15px 0 7px;
+  color: #f5f8ff;
+}
+
+.field {
+  height: 49px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  border: 1px solid #2b6590;
+  border-radius: 8px;
+  background: #071d38;
+}
+
+.field input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f5f8ff;
+  font-size: 14px;
+}
+
+.field input::placeholder { color: #a9bfd7; }
+.field span { color: #2695d5; }
+
+.toggle {
+  border: 0;
+  background: none;
+  color: #2695d5;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 16px 0 22px;
+  font-size: 10px;
+}
+
+.options label {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+a {
+  color: #168fdc;
+  text-decoration: none;
+}
+
+.submit {
+  width: 100%;
+  height: 50px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #0876d7, #0ba6ef);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.submit:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.message {
+  min-height: 18px;
+  font-size: 11px;
+  color: #a9bfd7;
+}
+
+.foot {
+  text-align: center;
+  color: #a9bfd7;
+  font-size: 10px;
+  margin-top: 12px;
+  letter-spacing: 1px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 28px;
+    gap: 18px;
+  }
+  .brand { margin-bottom: 25px; }
+  h1 { font-size: 33px; }
+  .card { padding: 28px 22px; }
+}
+
+/* ---------- Accesibilidad: reducir movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body:before { animation: none; }
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 36px;
+  padding: 10px 22px;
+  white-space: nowrap;            /* todo en una sola línea */
+  color: #f5f8ff;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  border: 1px solid rgba(83, 186, 255, .35);
+  border-radius: 999px;           /* forma de botón/píldora */
+  background: rgba(255, 255, 255, .08); /* fondo con opacidad */
+  backdrop-filter: blur(8px);
+}
+
+
+
+ .tag {
+    padding: 9px 16px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+
+  .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 36px;
+  padding: 10px 22px;
+  white-space: nowrap;
+  color: #f5f8ff;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  border: 1px solid rgba(83, 186, 255, .35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  backdrop-filter: blur(8px);
+}
+
+.tag br { display: none; }
+.tag span { display: inline; }
+
+h1 {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 16px;
+  padding: 12px 26px;
+  white-space: nowrap;            /* una sola línea */
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  color: #f5f8ff;
+  border: 1px solid rgba(83, 186, 255, .35);
+  border-radius: 999px;           /* forma de botón */
+  background: rgba(255, 255, 255, .08);  /* fondo con opacidad */
+  backdrop-filter: blur(8px);
+}
+  .tag {
+    padding: 9px 14px;
+    font-size: 9px;
+    letter-spacing: .8px;
+    white-space: normal;          /* permite saltar de línea solo en pantallas pequeñas */
+    border-radius: 20px;
+  }
+
+  .foot {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 18px auto 0;            /* centrado bajo el formulario */
+  padding: 9px 18px;
+  text-align: center;
+  white-space: nowrap;            /* una sola línea */
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #f5f8ff;
+  border: 1px solid rgba(83, 186, 255, .35);
+  border-radius: 999px;           /* forma de botón */
+  background: rgba(255, 255, 255, .08);  /* fondo con opacidad */
+}
