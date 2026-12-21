@@ -184,12 +184,17 @@ label {
 .field span { color: #2695d5; }
 
 .toggle {
+  display: grid;
+  place-items: center;
+  padding: 0;
   border: 0;
   background: none;
   color: #2695d5;
   cursor: pointer;
-  font-size: 17px;
+  transition: color .2s;
 }
+
+.toggle:hover { color: #53baff; }
 
 .options {
   display: flex;
@@ -343,3 +348,87 @@ h1 {
   border-radius: 999px;           /* forma de botón */
   background: rgba(255, 255, 255, .08);  /* fondo con opacidad */
 }
+/* ---------- Modales (mismo estilo del dashboard) ---------- */
+:root {
+  --ln: #2b6590;
+  --tx: #f5f8ff;
+  --mu: #a9bfd7;
+  --ac: #53baff;
+  --wa: #f5b942;
+  --er: #ff6b81;
+}
+
+.ov {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: rgba(2, 10, 24, .7);
+  backdrop-filter: blur(6px);
+  animation: fi .2s;
+}
+.ov.out { opacity: 0; transition: .2s; }
+
+.md {
+  width: min(500px, 92vw);
+  border: 1px solid var(--ln);
+  border-radius: 18px;
+  background: #05172e;
+  box-shadow: 0 30px 80px #000a;
+  animation: pop .25s;
+}
+
+@keyframes pop { from { opacity: 0; transform: scale(.92) translateY(10px); } }
+@keyframes fi  { from { opacity: 0; } }
+
+.mh, .mf { display: flex; align-items: center; padding: 16px 22px; }
+.mh { justify-content: space-between; border-bottom: 1px solid var(--ln); }
+.mh h3 { margin: 0; font-size: 16px; }
+.mb { padding: 18px 22px; max-height: 65vh; overflow: auto; }
+.mf { justify-content: flex-end; gap: 10px; border-top: 1px solid var(--ln); }
+
+.mb .alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border-left: 3px solid var(--k);
+  background: rgba(255, 255, 255, .05);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--tx);
+}
+.mb .alert svg { flex: none; color: var(--k); margin-top: 1px; }
+
+.ib {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 10px;
+  border: 1px solid var(--ln);
+  background: rgba(255, 255, 255, .06);
+  color: var(--tx);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: .2s;
+}
+.ib:hover { background: rgba(83, 186, 255, .18); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  background: linear-gradient(90deg, #0876d7, #0ba6ef);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
