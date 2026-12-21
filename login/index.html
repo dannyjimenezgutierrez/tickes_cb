@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="favicon.ico">
   <title>Tickes | Compass Bank &amp; Trust</title>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <main class="layout">
@@ -27,16 +27,16 @@
       <p class="sub">Accede al sistema de gestión de tickets.</p>
 
       <form id="loginForm" novalidate>
-        <label for="username">Usuario corporativo</label>
+        <label for="username">Correo corporativo</label>
         <div class="field">
         
           <span>
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="8" r="4"/>
-    <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
+    <rect x="3" y="5" width="18" height="14" rx="2"/>
+    <path d="M3 7l9 6 9-6"/>
   </svg>
 </span>
-          <input id="username" autocomplete="username" placeholder="Introduce tu usuario">
+          <input id="username" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="usuario@compass-bank.com">
         </div>
 
         <label for="password">Contraseña</label>
@@ -52,7 +52,7 @@
         </div>
 
         <div class="options">
-          <a href="#" onclick="return false">¿Olvidaste tu contraseña?</a>
+          <a href="#" id="forgotLink">¿Olvidaste tu contraseña?</a>
         </div>
 
         <button class="submit" type="submit">Iniciar sesión　→</button>
@@ -63,6 +63,8 @@
     </section>
   </main>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
+
+

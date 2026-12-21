@@ -6,10 +6,15 @@ const toggleBtn = $('#togglePassword');
 const loginForm = $('#loginForm');
 const message   = $('#message');
 
+/* ---------- Correo corporativo ---------- */
+const DOMINIO_CORPORATIVO = 'compass-bank.com';
+const FORMATO_CORREO = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+
 /* ---------- Iconos (mismo estilo de trazo del dashboard) ---------- */
 const ICONS = {
   warn:   '<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.01"/>',
   shield: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M12 8v5M12 16.5v.01"/>',
+  info:   '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/>',
   x:      '<path d="M6 6l12 12M18 6L6 18"/>',
   eye:    '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   eyeOff: '<path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/>'
@@ -78,10 +83,30 @@ loginForm.addEventListener('submit', e => {
   e.preventDefault();
   message.textContent = '';
 
-  if (!userInput.value.trim()) {
+  const correo = userInput.value.trim();
+
+  if (!correo) {
     mostrarModal({
-      titulo: 'Usuario requerido',
-      texto: 'Introduce tu usuario corporativo para continuar.',
+      titulo: 'Correo requerido',
+      texto: 'Introduce tu correo corporativo para continuar.',
+      alCerrar: () => userInput.focus()
+    });
+    return;
+  }
+
+  if (!FORMATO_CORREO.test(correo)) {
+    mostrarModal({
+      titulo: 'Correo no válido',
+      texto: 'Introduce una dirección de correo válida, por ejemplo: usuario@' + DOMINIO_CORPORATIVO,
+      alCerrar: () => userInput.focus()
+    });
+    return;
+  }
+
+  if (correo.split('@')[1].toLowerCase() !== DOMINIO_CORPORATIVO) {
+    mostrarModal({
+      titulo: 'Dominio no permitido',
+      texto: 'Solo se permite el acceso con correo corporativo @' + DOMINIO_CORPORATIVO,
       alCerrar: () => userInput.focus()
     });
     return;
@@ -97,7 +122,12 @@ loginForm.addEventListener('submit', e => {
   }
 
   // Prototipo: aquí se conectará con Laravel + PostgreSQL
-  message.textContent = 'Prototipo visual: conecta este formulario con tu backend PHP y PostgreSQL.';
+  mostrarModal({
+    titulo: 'Prototipo visual',
+    texto: 'Prototipo visual: conecta este formulario con tu backend PHP y PostgreSQL.',
+    tipo: 'ac',
+    icono: 'info'
+  });
 });
 
 /* ---------- Aviso de seguridad (F12 / inspector) ---------- */
@@ -131,3 +161,33 @@ document.addEventListener('contextmenu', e => {
   e.preventDefault();
   avisoSeguridad();
 });
+
+/* ---------- ¿Olvidaste tu contraseña? ---------- */
+$('#forgotLink').addEventListener('click', e => {
+  e.preventDefault();
+  mostrarModal({
+    titulo: 'Recuperación de acceso',
+    texto: 'Para actualizar tu usuario o solicitar su creación, debes comunicarte con el Departamento de Tecnología.',
+    tipo: 'ac',
+    icono: 'info'
+  });
+});
+
+/* ---------- Validación de la URL ---------- */
+// La URL válida del portal no lleva parámetros (?x=1) ni fragmentos (#algo).
+// Si se detectan, se limpia la dirección y se muestra una advertencia.
+function validarURL() {
+  if (!location.search && !location.hash) return;
+
+  history.replaceState(null, '', location.pathname);   // deja la URL limpia
+  mostrarModal({
+    titulo: 'Advertencia de seguridad',
+    texto: 'Se detectó una modificación manual de la dirección (URL). Por seguridad, no se permite alterar la URL de este portal.',
+    tipo: 'wa',
+    icono: 'warn'
+  });
+}
+
+validarURL();                                  // al cargar la página (ej.: ?usuario=admin)
+window.addEventListener('hashchange', validarURL);   // al editar el #fragmento sin recargar
+window.addEventListener('popstate', validarURL);     // al navegar atrás/adelante

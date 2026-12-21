@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/tickes_cb/login/favicon.ico">
+  <title>Dirección no válida | Compass Bank &amp; Trust</title>
+  <!-- Rutas absolutas: esta página se sirve desde cualquier URL inexistente -->
+  <link rel="stylesheet" href="/tickes_cb/login/styles.css?v=6">
+</head>
+<body>
+  <script>
+    /* ===== Compass Bank · Página de error 404 / 403 ===== */
+    const LOGIN = '/tickes_cb/login/';
+
+    const icono =
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.01"/></svg>';
+    const iconoX =
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+    const o = document.createElement('div');
+    o.className = 'ov';
+    o.innerHTML =
+      '<div class="md" role="alertdialog" aria-modal="true" aria-labelledby="mdt" aria-describedby="mdd">' +
+        '<div class="mh"><h3 id="mdt">Advertencia de seguridad</h3>' +
+          '<button class="ib x" type="button" aria-label="Cerrar">' + iconoX + '</button></div>' +
+        '<div class="mb"><div class="alert" style="--k: var(--wa)">' + icono +
+          '<span id="mdd">La dirección que intentas abrir no existe o fue modificada manualmente. ' +
+          'Por seguridad, serás redirigido al inicio de sesión.</span></div></div>' +
+        '<div class="mf"><button class="btn go" type="button">Ir al inicio de sesión</button></div>' +
+      '</div>';
+    document.body.append(o);
+
+    const ir = () => location.replace(LOGIN);
+    o.querySelector('.go').onclick = ir;
+    o.querySelector('.x').onclick = ir;
+    o.addEventListener('click', e => { if (e.target === o) ir(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); ir(); }
+    });
+    o.querySelector('.go').focus();
+  </script>
+  <noscript><p style="text-align:center">Dirección no válida. <a href="/tickes_cb/login/">Ir al inicio de sesión</a></p></noscript>
+</body>
+</html>
